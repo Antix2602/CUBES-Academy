@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CUBES academy - html Lekcja 6</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Merriweather&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Merriweather', serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #fff;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+    }
+    header h1 { font-family: 'Fjalla One', sans-serif; margin:0; }
+    .lesson-container {
+      display: flex;
+      height: calc(100vh - 120px);
+      padding: 10px;
+      gap: 10px;
+    }
+    .lesson-info {
+      flex: 1;
+      background: linear-gradient(135deg, #a3d871, #62ff01);
+      border-radius: 15px;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .editor-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    textarea {
+      flex: 1;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      resize: none;
+    }
+    iframe {
+      flex: 1;
+      border-radius: 10px;
+      border: 2px solid #fff;
+      background: #fff;
+    }
+    button, a.button {
+      display: inline-block;
+      padding: 12px 25px;
+      background: linear-gradient(135deg, #576bbb, #086ff5);
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      margin-top: 10px;
+    }
+    button:hover, a.button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    button#nextLesson {
+      display: none;
+    }
+    footer {
+      text-align:center;
+      padding:10px 0;
+      background: rgba(0,0,0,0.4);
+      color:#fff;
+      font-size:14px;
+      font-family:sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Lekcja 6: Box Model i marginesy</h1>
+</header>
+
+<div class="lesson-container">
+  <div class="lesson-info">
+    <h2>Opis lekcji:</h2>
+    <p>
+      Model pudełkowy (Box Model) jest podstawą układu elementów w CSS.  
+      Każdy element to prostokąt składający się z: <strong>content, padding, border i margin</strong>.
+    </p>
+    <h3>Elementy Box Model:</h3>
+    <ul>
+      <li><strong>Content</strong> – zawartość elementu (tekst, obrazek)</li>
+      <li><strong>Padding</strong> – odstęp między zawartością a borderem</li>
+      <li><strong>Border</strong> – obramowanie elementu</li>
+      <li><strong>Margin</strong> – odstęp między elementami</li>
+    </ul>
+    <h3>Zadanie:</h3>
+    <p>Stwórz prostokąt (div) z:</p>
+    <ul>
+      <li>padding: 20px;</li>
+      <li>border: 5px solid black;</li>
+      <li>margin: 30px;</li>
+      <li>W środku wpisz tekst: "Box Model Test"</li>
+    </ul>
+    <button id="nextLesson">Następna lekcja</button>
+  </div>
+
+  <div class="editor-container">
+    <textarea id="code"></textarea>
+    <iframe id="preview"></iframe>
+  </div>
+</div>
+
+<footer>CUBES Academy – wszystkie prawa zastrzeżone</footer>
+
+<script>
+  const textarea = document.getElementById('code');
+  const preview = document.getElementById('preview');
+  const nextBtn = document.getElementById('nextLesson');
+
+  function updatePreview() {
+    const code = textarea.value;
+    preview.srcdoc = code;
+
+    const normalized = code.toLowerCase();
+    if(
+      normalized.includes('padding: 20px') &&
+      normalized.includes('border: 5px') &&
+      normalized.includes('margin: 30px') &&
+      normalized.includes('box model test')
+    ) {
+      nextBtn.style.display = 'inline-block';
+    } else {
+      nextBtn.style.display = 'none';
+    }
+  }
+
+  textarea.addEventListener('input', updatePreview);
+
+  // Start pusty edytor
+  textarea.value = '';
+  updatePreview();
+
+  nextBtn.addEventListener('click', () => {
+    window.location.href = 'lesson7.html';
+  });
+</script>
+
+</body>
+</html>

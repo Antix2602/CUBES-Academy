@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CUBES Academy -  html Lekcja 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Merriweather&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Merriweather', serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #fff;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+    }
+    header h1 { font-family: 'Fjalla One', sans-serif; margin:0; }
+    .lesson-container {
+      display: flex;
+      height: calc(100vh - 120px);
+      padding: 10px;
+      gap: 10px;
+    }
+    .lesson-info {
+      flex: 1;
+      background: rgba(163, 216, 113, 0.8);
+      border-radius: 15px;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .editor-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    textarea {
+      flex: 1;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      resize: none;
+    }
+    iframe {
+      flex: 1;
+      border-radius: 10px;
+      border: 2px solid #fff;
+      background: #fff;
+    }
+    button, a.button {
+      display: inline-block;
+      padding: 12px 25px;
+      background: linear-gradient(135deg, #576bbb, #086ff5);
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      margin-top: 10px;
+    }
+    button:hover, a.button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    footer {
+      text-align:center;
+      padding:10px 0;
+      background: rgba(0,0,0,0.4);
+      color:#fff;
+      font-size:14px;
+      font-family:sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Lekcja 2: Nagłówki, akapity i listy</h1>
+</header>
+
+<div class="lesson-container">
+  <div class="lesson-info">
+<h2>Opis lekcji:</h2>
+<p>W tej lekcji nauczysz się, jak w HTML tworzyć tekstową strukturę strony:</p>
+<ul>
+  <li><strong>Nagłówki &lt;h1&gt; - &lt;h6&gt;</strong> – określają hierarchię ważności tytułów na stronie. <code>&lt;h1&gt;</code> jest najważniejszy, a <code>&lt;h6&gt;</code> najmniej ważny.</li>
+  <li><strong>Akapity &lt;p&gt;</strong> – służą do grupowania tekstu w czytelne bloki.</li>
+  <li><strong>Lista : &lt;li&gt;</strong> – tworzy listę.</li>
+  <li><strong>Przesówanie listy : &lt;ul&gt;</strong> – przesówa listę.</li>
+</ul>
+<p>Poprawne użycie tych elementów pozwala tworzyć czytelne i dobrze zorganizowane strony internetowe. Nagłówki pomagają użytkownikowi i wyszukiwarkom zrozumieć strukturę treści, a listy i akapity poprawiają czytelność tekstu.</p>
+<h3>Zadanie:</h3>
+<p>Utwórz stronę z:</p>
+<ul>
+  <li>nagłówkiem <code>&lt;h1&gt;Moja pierwsza strona&lt;/h1&gt;</code></li>
+  <li>dwoma akapitami, np. <code>&lt;p&gt;To jest pierwszy akapit.&lt;/p&gt;</code> i <code>&lt;p&gt;To jest drugi akapit.&lt;/p&gt;</code></li>
+  <li>listą punktowaną z trzema elementami, np. <code>&lt;li&gt;Punkt 1&lt;/li&gt;</code></li>
+  <li>przesówaniem listy</li>
+</ul>
+<p>Spróbuj zmieniać treść nagłówków, akapitów i elementów listy, aby zobaczyć, jak działa struktura strony w praktyce.</p>
+    </ul>
+    <button id="nextLesson" style="display:none;">Następna lekcja</button>
+  </div>
+
+  <div class="editor-container">
+    <textarea id="code"></textarea>
+    <iframe id="preview"></iframe>
+  </div>
+</div>
+
+<footer>CUBES Academy – wszystkie prawa zastrzeżone</footer>
+
+<script>
+  const textarea = document.getElementById('code');
+  const preview = document.getElementById('preview');
+  const nextBtn = document.getElementById('nextLesson');
+
+  function updatePreview() {
+    const code = textarea.value;
+    preview.srcdoc = code;
+
+    const normalized = code.toLowerCase();
+    if(
+      normalized.includes('<h1>moja pierwsza strona</h1>') &&
+      normalized.includes('<p>to jest pierwszy akapit.</p>') &&
+      normalized.includes('<p>to jest drugi akapit.</p>') &&
+      normalized.includes('<ul>') &&
+      normalized.includes('<li>punkt 1</li>') &&
+      normalized.includes('<li>punkt 2</li>') &&
+      normalized.includes('<li>punkt 3</li>')
+    ) {
+      nextBtn.style.display = 'inline-block';
+    } else {
+      nextBtn.style.display = 'none';
+    }
+  }
+
+  textarea.addEventListener('input', updatePreview);
+
+  // Puste pole na start
+  textarea.value = '';
+  updatePreview();
+
+  nextBtn.addEventListener('click', () => {
+    window.location.href = 'lesson3.html';
+  });
+</script>
+
+</body>
+</html>
+

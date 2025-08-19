@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CUBES Academy - html Lekcja 1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Merriweather&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Merriweather', serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #fff;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+    }
+    header h1 { font-family: 'Fjalla One', sans-serif; margin:0; }
+    .lesson-container {
+      display: flex;
+      height: calc(100vh - 120px);
+      padding: 10px;
+      gap: 10px;
+    }
+    .lesson-info {
+      flex: 1;
+      background: rgba(163, 216, 113, 0.8);
+      border-radius: 15px;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .editor-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    textarea {
+      flex: 1;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      resize: none;
+    }
+    iframe {
+      flex: 1;
+      border-radius: 10px;
+      border: 2px solid #fff;
+      background: #fff;
+    }
+    button, a.button {
+      display: inline-block;
+      padding: 12px 25px;
+      background: linear-gradient(135deg, #576bbb, #086ff5);
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      margin-top: 10px;
+    }
+    button:hover, a.button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    footer {
+      text-align:center;
+      padding:10px 0;
+      background: rgba(0,0,0,0.4);
+      color:#fff;
+      font-size:14px;
+      font-family:sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Lekcja 1: Struktura HTML</h1>
+</header>
+
+<div class="lesson-container">
+  <div class="lesson-info">
+ <h2>Opis lekcji:</h2>
+<p>W tej lekcji nauczysz się podstaw HTML – języka używanego do tworzenia stron internetowych. Dowiesz się, czym jest:</p>
+<p>HTML jest strukturą strony – elementy są jak klocki, które składają się w kompletną stronę internetową. Poznając podstawowe tagi, zrozumiesz, jak budować własne strony od podstaw.</p>
+<h3>Zadanie:</h3>
+<p>Utwórz stronę z nagłówkiem <code>&lt;h1&gt;Witaj w HTML!&lt;/h1&gt;</code> i akapitem <code>&lt;p&gt;To jest Twój pierwszy akapit.&lt;/p&gt;</code>. Spróbuj też zmienić tekst w nagłówku i akapicie, aby zobaczyć, jak podgląd aktualizuje się na żywo.</p>
+    <button id="nextLesson" style="display:none;">Następna lekcja</button>
+  </div>
+
+  <div class="editor-container">
+    <textarea id="code">
+<h1>Twój nagłówek</h1>
+<p>Twój akapit</p>
+    </textarea>
+    <iframe id="preview"></iframe>
+  </div>
+</div>
+
+<footer>CUBES Academy – wszystkie prawa zastrzeżone</footer>
+
+<script>
+  const textarea = document.getElementById('code');
+  const preview = document.getElementById('preview');
+  const nextBtn = document.getElementById('nextLesson');
+
+  function updatePreview() {
+    const code = textarea.value;
+    preview.srcdoc = code;
+
+    // Sprawdzamy, czy użytkownik napisał wymagany fragment
+    const normalized = code.toLowerCase();
+    if(normalized.includes('<h1>witaj w html!</h1>') && normalized.includes('<p>to jest twój pierwszy akapit.</p>')) {
+      nextBtn.style.display = 'inline-block';
+    } else {
+      nextBtn.style.display = 'none';
+    }
+  }
+
+  textarea.addEventListener('input', updatePreview);
+  updatePreview();
+
+  nextBtn.addEventListener('click', () => {
+    window.location.href = 'lesson2.html'; // Przejście do następnej lekcji
+  });
+</script>
+
+</body>
+</html>
+
+
+
+

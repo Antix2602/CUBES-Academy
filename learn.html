@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CUBES Academy - Nauka</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Merriweather&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Merriweather', serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #fff;
+      padding: 20px;
+    }
+
+    .content-box {
+      background: linear-gradient(135deg, #a3d871, #62ff01);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      max-width: 600px;
+      width: 90%;
+      margin-bottom: 60px;
+      color: #fff;
+    }
+
+    h1 {
+      font-family: 'Fjalla One', sans-serif;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    p {
+      font-family: sans-serif;
+      margin-bottom: 20px;
+      line-height: 1.5;
+      color: #fff;
+    }
+
+    ul.lesson-list {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 30px;
+    }
+
+    ul.lesson-list li {
+      margin: 10px 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    ul.lesson-list li a {
+      color: #fff;
+      text-decoration: none;
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    ul.lesson-list li a:hover {
+      transform: scale(1.05);
+      color: #086ff5;
+    }
+
+    a.button {
+      display: inline-block;
+      padding: 12px 25px;
+      background: linear-gradient(135deg, #576bbb, #086ff5);
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 12px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    a.button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      text-align: center;
+      padding: 10px 0;
+      background: rgba(0, 0, 0, 0.4);
+      color: #fff;
+      font-size: 14px;
+      font-family: sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="content-box">
+    <h1>CUBES Academy – Nauka</h1>
+    <p>Kliknij kurs żeby zacząć:</p>
+
+    <ul class="lesson-list">
+      <li><a href="HTML & CSS.html">Kurs 1: HTML & CSS</a></li>
+      <p>za nie długo więcej kursów</p>
+    </ul>
+
+    <a href="index.html" class="button">Powrót do strony głównej</a>
+  </div>
+
+  <footer>
+    CUBES Academy – wszystkie prawa zastrzeżone
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CUBES Academy - html Lekcja 3</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Merriweather&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Merriweather', serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #fff;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+    }
+    header h1 { font-family: 'Fjalla One', sans-serif; margin:0; }
+    .lesson-container {
+      display: flex;
+      height: calc(100vh - 120px);
+      padding: 10px;
+      gap: 10px;
+    }
+    .lesson-info {
+      flex: 1;
+      background: rgba(163, 216, 113, 0.9);
+      border-radius: 15px;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .editor-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    textarea {
+      flex: 1;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      resize: none;
+    }
+    iframe {
+      flex: 1;
+      border-radius: 10px;
+      border: 2px solid #fff;
+      background: #fff;
+    }
+    button, a.button {
+      display: inline-block;
+      padding: 12px 25px;
+      background: linear-gradient(135deg, #576bbb, #086ff5);
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      margin-top: 10px;
+    }
+    button:hover, a.button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    footer {
+      text-align:center;
+      padding:10px 0;
+      background: rgba(0,0,0,0.4);
+      color:#fff;
+      font-size:14px;
+      font-family:sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Lekcja 3: Linki i obrazy</h1>
+</header>
+
+<div class="lesson-container">
+  <div class="lesson-info">
+    <h2>Opis lekcji:</h2>
+    <p>
+      Strona internetowa bez linków i obrazków byłaby nudna.  
+      W tej lekcji nauczysz się dodawać:
+    </p>
+    <ul>
+      <li><strong>Linki</strong> – aby przenosić użytkownika do innej strony.</li>
+      <li><strong>Obrazy</strong> – aby wzbogacić wygląd strony.</li>
+    </ul>
+
+    <h3>Znacznik <code>&lt;a&gt;</code> – link</h3>
+    <p>
+      Do tworzenia odnośników używamy znacznika <code>&lt;a&gt;</code>.  
+      Najważniejszy jest atrybut <code>href</code>, w którym podajemy adres strony.
+    </p>
+    <pre><code>&lt;a href="https://example.com"&gt;Kliknij tutaj&lt;/a&gt;</code></pre>
+    <p>
+      Efekt: tekst <em>„Kliknij tutaj”</em> stanie się klikalnym linkiem, który otworzy stronę example.com.
+    </p>
+
+    <h3>Znacznik <code>&lt;img&gt;</code> – obraz</h3>
+    <p>
+      Obraz dodajemy za pomocą <code>&lt;img&gt;</code>.  
+      Najważniejszy atrybut to <code>src</code>, w którym podajemy adres obrazka.
+    </p>
+    <pre><code>&lt;img src="https://via.placeholder.com/150" alt="Opis obrazka"&gt;</code></pre>
+    <p>
+      Efekt: pojawi się kwadratowy obrazek 150×150 pikseli.  
+      Atrybut <code>alt</code> jest ważny – opisuje obrazek, gdyby się nie załadował.
+    </p>
+
+    <h3>Zadanie:</h3>
+    <p>Napisz stronę, która zawiera:</p>
+    <ul>
+      <li>nagłówek <code>&lt;h1&gt;Moje hobby&lt;/h1&gt;</code></li>
+      <li>link prowadzący do <strong>https://example.com</strong> z tekstem „Kliknij tutaj”</li>
+      <li>obrazek z adresem <strong>https://via.placeholder.com/150</strong></li>
+    </ul>
+    <p><em>Wpisz kod w edytorze po prawej stronie. Jeśli wszystko będzie poprawne, pojawi się przycisk „Następna lekcja”.</em></p>
+
+    <button id="nextLesson" style="display:none;">Następna lekcja</button>
+  </div>
+
+  <div class="editor-container">
+    <textarea id="code"></textarea>
+    <iframe id="preview"></iframe>
+  </div>
+</div>
+
+<footer>CUBES Academy – wszystkie prawa zastrzeżone</footer>
+
+<script>
+  const textarea = document.getElementById('code');
+  const preview = document.getElementById('preview');
+  const nextBtn = document.getElementById('nextLesson');
+
+  function updatePreview() {
+    const code = textarea.value;
+    preview.srcdoc = code;
+
+    const normalized = code.toLowerCase();
+    if(
+      normalized.includes('<h1>moje hobby</h1>') &&
+      normalized.includes('<a href="https://example.com">kliknij tutaj</a>') &&
+      normalized.includes('<img src="https://via.placeholder.com/150"')
+    ) {
+      nextBtn.style.display = 'inline-block';
+    } else {
+      nextBtn.style.display = 'none';
+    }
+  }
+
+  textarea.addEventListener('input', updatePreview);
+
+  // Start pusty
+  textarea.value = '';
+  updatePreview();
+
+  nextBtn.addEventListener('click', () => {
+    window.location.href = 'lesson4.html';
+  });
+</script>
+
+</body>
+</html>
+

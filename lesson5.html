@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CUBES Academy - Lekcja 5</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Merriweather&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Merriweather', serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #fff;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+    }
+    header h1 { font-family: 'Fjalla One', sans-serif; margin:0; }
+    .lesson-container {
+      display: flex;
+      height: calc(100vh - 120px);
+      padding: 10px;
+      gap: 10px;
+    }
+    .lesson-info {
+      flex: 1;
+      background: rgba(163, 216, 113, 0.9);
+      border-radius: 15px;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .editor-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    textarea {
+      flex: 1;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      resize: none;
+    }
+    iframe {
+      flex: 1;
+      border-radius: 10px;
+      border: 2px solid #fff;
+      background: #fff;
+    }
+    button, a.button {
+      display: inline-block;
+      padding: 12px 25px;
+      background: linear-gradient(135deg, #f7971e, #ffd200);
+      color: #000;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      margin-top: 10px;
+    }
+    button:hover, a.button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    footer {
+      text-align:center;
+      padding:10px 0;
+      background: rgba(0,0,0,0.4);
+      color:#fff;
+      font-size:14px;
+      font-family:sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Lekcja 5: Czcionki i Google Fonts</h1>
+</header>
+
+<div class="lesson-container">
+  <div class="lesson-info">
+    <h2>Opis lekcji:</h2>
+    <p>
+      Wygląd tekstu na stronie internetowej jest bardzo ważny – dobrze dobrana czcionka sprawia, że strona staje się czytelna i estetyczna.  
+      W CSS mamy właściwość <code>font-family</code>, która pozwala wybrać czcionkę.
+    </p>
+
+    <h3>Podstawowe czcionki systemowe</h3>
+    <p>Każdy komputer ma zestaw wbudowanych czcionek, np.:</p>
+    <ul>
+      <li><code>serif</code> (np. Times New Roman)</li>
+      <li><code>sans-serif</code> (np. Arial, Helvetica)</li>
+      <li><code>monospace</code> (np. Courier New – używana dla kodu)</li>
+    </ul>
+    <pre><code>p { font-family: Arial, sans-serif; }</code></pre>
+
+    <h3>Google Fonts</h3>
+    <p>
+      Google Fonts to darmowa biblioteka czcionek, które można łatwo dodać do swojej strony.  
+      Wystarczy wkleić link w sekcji <code>&lt;head&gt;</code> i użyć czcionki w CSS.
+    </p>
+    <pre><code>&lt;link href="https://fonts.googleapis.com/css2?family=Fjalla+One&amp;display=swap" rel="stylesheet"&gt;
+
+h1 { font-family: 'Fjalla One', sans-serif; }</code></pre>
+
+    <h3>Zadanie:</h3>
+    <p>Stwórz stronę, która zawiera:</p>
+    <ul>
+      <li>nagłówek <code>&lt;h1&gt;Moja strona&lt;/h1&gt;</code> z czcionką <strong>Fjalla One</strong></li>
+      <li>akapit <code>&lt;p&gt;To jest zwykły tekst akapitu.&lt;/p&gt;</code> z czcionką <strong>sans-serif</strong></li>
+      <li>Dodaj link do Google Fonts dla czcionki Fjalla One.</li>
+    </ul>
+
+    <button id="nextLesson" style="display:none;">Następna lekcja</button>
+  </div>
+
+  <div class="editor-container">
+    <textarea id="code"></textarea>
+    <iframe id="preview"></iframe>
+  </div>
+</div>
+
+<footer>CUBES Academy – wszystkie prawa zastrzeżone</footer>
+
+<script>
+  const textarea = document.getElementById('code');
+  const preview = document.getElementById('preview');
+  const nextBtn = document.getElementById('nextLesson');
+
+  function updatePreview() {
+    const code = textarea.value;
+    preview.srcdoc = code;
+
+    const normalized = code.toLowerCase();
+    if(
+      normalized.includes('<h1>moja strona</h1>') &&
+      normalized.includes('<p>to jest zwykły tekst akapitu.</p>') &&
+      normalized.includes('link href="https://fonts.googleapis.com/css2?family=fjalla+one') &&
+      (
+        normalized.includes("h1 { font-family: 'fjalla one'") ||
+        normalized.includes('h1{font-family:\'fjalla one\'')
+      ) &&
+      (
+        normalized.includes("p { font-family: sans-serif; }") ||
+        normalized.includes("p{font-family:sans-serif;}")
+      )
+    ) {
+      nextBtn.style.display = 'inline-block';
+    } else {
+      nextBtn.style.display = 'none';
+    }
+  }
+
+  textarea.addEventListener('input', updatePreview);
+
+  // Start pusty edytor
+  textarea.value = '';
+  updatePreview();
+
+  nextBtn.addEventListener('click', () => {
+    window.location.href = 'lesson6.html';
+  });
+</script>
+
+</body>
+</html>
+
+
+
